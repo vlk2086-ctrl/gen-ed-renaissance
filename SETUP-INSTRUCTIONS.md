@@ -24,6 +24,23 @@ This creates three tables (`literature_resources`, `discussion_posts`,
 `contest_submissions`) with row-level security policies that allow anyone to read and add
 entries — no login required, matching how the site works today.
 
+**If you already connected an earlier version of this site to Supabase:** the one table
+that changed is `literature_resources` — it now has a `skill` column, which is what lets
+each skill profile page (Critical Thinking, Curiosity, etc.) show its own "Readings &
+Resources" list while still feeding the shared Literature Review on the Resources page.
+Running the full `sql/schema.sql` again is harmless (it won't touch your existing rows),
+but it also won't add the new column to a table that already exists — `create table if not
+exists` skips tables that are already there. So run this one line by itself in the SQL
+Editor instead:
+
+```sql
+alter table literature_resources add column if not exists skill text;
+create index if not exists idx_literature_skill on literature_resources (skill, created_at desc);
+```
+
+That's it — no data is lost, and every existing entry just gets `skill = null` (shown as a
+general resource, not tied to one skill).
+
 ## 3. Create the two storage buckets
 
 1. Open **Storage** in the left sidebar.

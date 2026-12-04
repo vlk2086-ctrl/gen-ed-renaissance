@@ -3,7 +3,13 @@
 -- Run this whole file in Supabase: SQL Editor > New Query > Run
 -- ===========================================================
 
--- ---------- Literature review ----------
+-- ---------- Literature review (shared) + per-skill reading lists ----------
+-- The "skill" column is what makes this one table serve both the shared
+-- Literature Review list on resources.html (skill = null, or any skill)
+-- and each skill profile page's own "Readings & Resources" list (skill =
+-- that page's slug). A new project gets this column automatically from
+-- this CREATE TABLE. If you already ran an earlier version of this schema
+-- and the table exists without it, see the MIGRATION note below.
 create table if not exists literature_resources (
   id uuid primary key default gen_random_uuid(),
   title text,
@@ -12,6 +18,7 @@ create table if not exists literature_resources (
   link text,
   note text,
   submitted_by text default 'Anonymous',
+  skill text,
   created_at timestamptz not null default now()
 );
 
@@ -22,6 +29,20 @@ create policy "Public can read literature" on literature_resources
 
 create policy "Public can add literature" on literature_resources
   for insert with check (true);
+
+create index if not exists idx_literature_skill on literature_resources (skill, created_at desc);
+
+-- ---------- MIGRATION: existing Supabase project, created before the
+-- "skill" column existed ----------
+-- Running the CREATE TABLE above does nothing if the table already
+-- exists (that's what "if not exists" means). If your Resources page
+-- worked before this update, run this one line by itself in the SQL
+-- Editor to add the missing column to your existing table:
+--
+--   alter table literature_resources add column if not exists skill text;
+--   create index if not exists idx_literature_skill on literature_resources (skill, created_at desc);
+--
+-- It's safe to run even if the column already exists.
 
 -- ---------- Discussion posts (six "Thoughts on..." channels) ----------
 create table if not exists discussion_posts (

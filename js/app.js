@@ -50,17 +50,22 @@
   }
 
   // ---------- Literature resources ----------
+  // "skill" is optional. Pass it to list() to get only that skill's
+  // reading list (used on each skill profile page); omit it to get the
+  // full shared Literature Review on resources.html, general entries and
+  // every skill's entries together.
   const literature = {
-    async list() {
+    async list(skill) {
       if (client) {
-        const { data, error } = await client
-          .from("literature_resources")
-          .select("*")
-          .order("created_at", { ascending: false });
+        let query = client.from("literature_resources").select("*").order("created_at", { ascending: false });
+        if (skill) query = query.eq("skill", skill);
+        const { data, error } = await query;
         if (error) throw error;
         return data;
       }
-      return lsGet("ger_literature").sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      let items = lsGet("ger_literature");
+      if (skill) items = items.filter((r) => r.skill === skill);
+      return items.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
     },
     async add(entry) {
       const row = {
@@ -70,6 +75,7 @@
         link: entry.link || null,
         note: entry.note || null,
         submitted_by: entry.submitted_by || "Anonymous",
+        skill: entry.skill || null,
       };
       if (client) {
         const { data, error } = await client.from("literature_resources").insert(row).select();

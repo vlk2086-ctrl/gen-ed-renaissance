@@ -7,16 +7,33 @@ works.
 
 ```
 gen-ed-renaissance/
-├── index.html            landing page
-├── resources.html        literature review, SACSCOC links, deck downloads
+├── index.html             landing page
+├── skills.html            the seven skill profiles, index page
+├── critical-thinking.html         one page per skill profile —
+├── curiosity.html                 working definition, learning
+├── adaptability-flexibility.html  outcomes, supporting criteria,
+├── professionalism.html           and a live "Readings & Resources"
+├── leadership.html                list for that skill
+├── collaboration-teamwork.html
+├── communication.html
+├── resources.html         phase 1/2/3 research, literature review, SACSCOC links, downloads
 ├── discuss.html           "Thoughts on..." discussion channels
 ├── contest.html           visual identity contest
-├── css/style.css
+├── css/style.css          master copy of the shared styling — see note below
 ├── js/                    app logic + Supabase config
-├── sql/schema.sql          run this in Supabase once you're ready to go live
-├── downloads/              the two .pptx decks
+├── sql/schema.sql         run this in Supabase once you're ready to go live
+├── downloads/             decks, focus-group protocols, activity handouts
 └── SETUP-INSTRUCTIONS.md  connecting Supabase for live data
 ```
+
+**Every page's CSS is inlined into that page** (in a `<style>` tag in its `<head>`), so
+each `.html` file is self-contained and will render correctly even if `css/style.css`
+is missing. `css/style.css` is kept in the repo as the master copy for the four
+non-skill pages (index, resources, discuss, contest) — if you want to change the site's
+look, it's easiest to edit `css/style.css` and then re-paste that content into each
+page's `<style>` tag (or ask Claude to do it). The seven skill-profile pages carry their
+own slightly different embedded stylesheet (same brand colors, a few extra rules for the
+artist layout and skill cards) and aren't driven by `css/style.css` at all.
 
 ## Push it to GitHub
 
@@ -60,8 +77,14 @@ GitHub Pages site picks it up automatically.
 
 ## A couple of things worth knowing
 
-- The `downloads/` folder holds two `.pptx` files (~1MB and ~360KB). Both are small
-  enough to commit normally — no Git LFS needed.
+- The `downloads/` folder holds the research decks, the Skills Affinity Focus Group
+  protocols and draft learning outcomes, the Curriculum Council activity materials, and
+  the faculty/student "define it" activities — all small enough to commit normally, no
+  Git LFS needed.
+- Each skill profile page now has its own live "Readings & Resources" list, backed by
+  the same `literature_resources` Supabase table as the Literature Review on the
+  Resources page (see the migration note in `SETUP-INSTRUCTIONS.md` if you already had
+  this table before this update).
 - `js/supabase-config.js` holds your Supabase **anon/public** key once you add it.
   That key is meant to be public-facing (it's what browsers use), so it's fine to
   commit — it's not a secret credential like a service-role key.

@@ -3,11 +3,635 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Resources | General Education Renaissance</title>
+<title>Research &amp; Resources | General Education Renaissance</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/style.css?v=4" />
+<style>
+/* ===========================================================
+   General Education Renaissance — shared site styles
+   Brand system: Parchment / Burnt Umber / Deep Olive / Venetian
+   Blue / Gold Leaf / Charcoal, with Burgundy + Terracotta accents.
+   Headlines: Cormorant Garamond.  Body: Inter.
+   =========================================================== */
+
+:root {
+  --parchment: #f6f2ea;
+  --parchment-dark: #ece2cb;
+  --umber: #6a4e3b;
+  --olive: #4c5a4d;
+  --olive-deep: #38443a;
+  --blue: #385d78;
+  --gold: #c8a34a;
+  --gold-bright: #ddbd77;
+  --gold-dim: #a3813a;
+  --charcoal: #232323;
+  --burgundy: #6d2932;
+  --terracotta: #a66a4a;
+  --ink: #232323;
+  --ink-soft: #5b5248;
+  --line: #ddd1af;
+  --card-bg: #fffdf8;
+  --shadow: 0 6px 22px rgba(35, 28, 18, 0.10);
+  --shadow-lift: 0 12px 30px rgba(35, 28, 18, 0.16);
+  --radius: 4px;
+  --max-width: 1120px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  color: var(--ink);
+  background-color: var(--parchment);
+  background-image:
+    radial-gradient(ellipse 900px 500px at 10% -5%, rgba(56,93,120,0.06), transparent 60%),
+    radial-gradient(ellipse 900px 600px at 92% 0%, rgba(200,163,74,0.12), transparent 55%),
+    radial-gradient(ellipse 1000px 700px at 50% 110%, rgba(76,90,77,0.07), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  background-attachment: fixed, fixed, fixed, fixed;
+  line-height: 1.65;
+}
+
+h1, h2, h3, h4, .display {
+  font-family: "Cormorant Garamond", "Palatino Linotype", Georgia, serif;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.005em;
+}
+
+a { color: var(--terracotta); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ---------- Brand mark (monogram) ---------- */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand svg { flex: none; display: block; }
+.brand .word {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.brand .word .name {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.brand .word .tag {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-top: 2px;
+}
+
+/* ---------- Header / Nav ---------- */
+
+.site-header {
+  background: var(--parchment);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+nav.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+nav.main-nav a {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-bottom: 2px solid transparent;
+  font-family: "Inter", Arial, sans-serif;
+  font-weight: 500;
+}
+
+nav.main-nav a:hover,
+nav.main-nav a.active {
+  color: var(--charcoal);
+  text-decoration: none;
+  border-bottom: 2px solid var(--gold);
+}
+
+/* ---------- Banner (home page header image) ---------- */
+
+.banner {
+  border-bottom: 1px solid var(--line);
+  background: var(--parchment);
+  line-height: 0;
+}
+.banner img {
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  padding: 78px 0 56px;
+  text-align: center;
+  position: relative;
+  background:
+    radial-gradient(ellipse 800px 400px at 15% 0%, rgba(56,93,120,0.07), transparent 60%),
+    radial-gradient(ellipse 800px 500px at 88% 15%, rgba(200,163,74,0.14), transparent 55%),
+    linear-gradient(180deg, var(--parchment-dark), var(--parchment));
+  border-bottom: 1px solid var(--line);
+}
+
+.hero .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-size: 0.74rem;
+  color: var(--terracotta);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 5.4vw, 4rem);
+  margin: 0 0 20px;
+  line-height: 1.12;
+}
+
+.hero p.lede {
+  max-width: 700px;
+  margin: 0 auto;
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+}
+
+.rule {
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
+  margin: 28px auto;
+  border: none;
+  position: relative;
+}
+.rule::after {
+  content: "\2726";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--gold);
+  font-size: 0.7rem;
+  background: var(--parchment);
+  padding: 0 10px;
+}
+
+/* ---------- Sections / Cards ---------- */
+
+section { padding: 60px 0; }
+section.alt {
+  background:
+    radial-gradient(ellipse 900px 400px at 80% 100%, rgba(76,90,77,0.06), transparent 60%),
+    var(--parchment-dark);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head { margin-bottom: 34px; }
+.section-head .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--terracotta);
+}
+.section-head h2 { font-size: 2.15rem; margin: 8px 0 12px; }
+.section-head p { color: var(--ink-soft); max-width: 720px; font-size: 1rem; }
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px;
+  position: relative;
+  transition: box-shadow 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+}
+.card:hover {
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-2px);
+  border-color: var(--gold-dim);
+}
+
+.grid {
+  display: grid;
+  gap: 22px;
+}
+.grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 820px) {
+  .grid.cols-2, .grid.cols-3 { grid-template-columns: 1fr; }
+}
+
+.card h3 { margin-top: 0; font-size: 1.2rem; }
+.card p { color: var(--ink-soft); font-size: 0.95rem; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  background: var(--olive);
+  color: var(--parchment);
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-block;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 12px 26px;
+  border-radius: 3px;
+  border: 1px solid var(--charcoal);
+  background: var(--charcoal);
+  color: var(--parchment) !important;
+  cursor: pointer;
+  text-decoration: none !important;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.btn:hover { background: #363636; transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); }
+
+.btn.secondary {
+  background: transparent;
+  color: var(--charcoal) !important;
+  border: 1px solid var(--charcoal);
+}
+.btn.secondary:hover { background: rgba(35,35,35,0.06); }
+
+.btn.gold {
+  background: var(--gold);
+  border-color: var(--gold-dim);
+  color: var(--charcoal) !important;
+}
+.btn.gold:hover { background: var(--gold-bright); }
+
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- Forms ---------- */
+
+label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+  margin-top: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+input[type="text"], input[type="email"], input[type="url"], textarea, select {
+  width: 100%;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.95rem;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fffefb;
+  color: var(--ink);
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(200,163,74,0.18);
+}
+textarea { resize: vertical; min-height: 90px; }
+input[type="file"] { margin-top: 4px; font-size: 0.86rem; }
+
+.form-hint { font-size: 0.76rem; color: var(--ink-soft); margin-top: 4px; }
+.form-note {
+  background: rgba(200,163,74,0.12);
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-size: 0.83rem;
+  margin: 16px 0;
+  color: var(--ink-soft);
+}
+
+/* ---------- Footer ---------- */
+
+footer.site-footer {
+  background: var(--olive-deep);
+  color: var(--parchment);
+  padding: 0;
+  margin-top: 40px;
+}
+footer.site-footer .ribbon {
+  text-align: center;
+  padding: 14px 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  border-bottom: 1px solid rgba(200,163,74,0.25);
+}
+footer.site-footer .info {
+  padding: 26px 0;
+  font-size: 0.88rem;
+}
+footer.site-footer a { color: var(--gold-bright); }
+footer.site-footer .info .wrap {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #d9d5c8;
+}
+
+/* ---------- Definition block (renaissance) ---------- */
+
+.definition-panel {
+  background:
+    radial-gradient(ellipse 700px 400px at 15% 10%, rgba(200,163,74,0.10), transparent 60%),
+    radial-gradient(ellipse 700px 400px at 90% 90%, rgba(56,93,120,0.14), transparent 60%),
+    linear-gradient(160deg, #435043, var(--olive-deep));
+  background-color: var(--olive-deep);
+  color: var(--parchment);
+  border-radius: 4px;
+  padding: 54px 44px;
+  text-align: center;
+  box-shadow: var(--shadow-lift);
+  border: 1px solid var(--gold-dim);
+  outline: 1px solid rgba(200,163,74,0.35);
+  outline-offset: 10px;
+  position: relative;
+}
+.definition-panel h2.term {
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  margin: 0 0 8px;
+  color: #fff;
+  font-style: italic;
+}
+.definition-panel .ipa {
+  color: var(--gold-bright);
+  font-style: italic;
+  margin-bottom: 22px;
+  font-size: 0.95rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+.definition-panel .def {
+  max-width: 680px;
+  margin: 0 auto 16px;
+  font-size: 1.2rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+}
+.definition-panel .aside {
+  max-width: 640px;
+  margin: 0 auto;
+  color: #d9ddd5;
+  font-size: 0.92rem;
+}
+
+.pillars {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  text-align: left;
+}
+@media (max-width: 900px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .pillars { grid-template-columns: 1fr; } }
+.pillars .pillar {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(200,163,74,0.25);
+  border-radius: 4px;
+  padding: 14px 16px;
+}
+.pillars .pillar strong { color: var(--gold-bright); display: block; margin-bottom: 4px; font-size: 0.88rem; font-family: "Cormorant Garamond", Georgia, serif; }
+.pillars .pillar span { font-size: 0.82rem; color: #d9ddd5; }
+
+/* ---------- Discussion / channels ---------- */
+
+.channel-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 26px;
+}
+@media (max-width: 800px) { .channel-layout { grid-template-columns: 1fr; } }
+
+.channel-list { display: flex; flex-direction: column; gap: 6px; }
+.channel-btn {
+  text-align: left;
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 12px 14px;
+  cursor: pointer;
+  font-family: "Inter", Arial, sans-serif;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.channel-btn strong { display: block; font-size: 0.92rem; color: var(--ink); font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; }
+.channel-btn span { font-size: 0.74rem; color: var(--ink-soft); }
+.channel-btn.active {
+  border-color: var(--gold);
+  background: rgba(200,163,74,0.10);
+  box-shadow: 0 2px 8px rgba(200,163,74,0.16);
+}
+.channel-btn:hover { border-color: var(--gold); }
+
+.channel-title { font-size: 1.6rem; margin-bottom: 2px; }
+.channel-desc { color: var(--ink-soft); margin-bottom: 20px; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.05rem; }
+
+.post {
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.post .meta {
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.post .meta .name { font-weight: 700; color: var(--ink); }
+.post .body { font-size: 0.96rem; white-space: pre-wrap; }
+.post .attachment {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 6px 10px;
+  background: var(--parchment-dark);
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+.empty-state {
+  color: var(--ink-soft);
+  font-style: italic;
+  padding: 20px 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+/* ---------- Resource list ---------- */
+
+.resource-item {
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+.resource-item:last-child { border-bottom: none; }
+.resource-item h4 { margin: 0 0 3px; font-size: 1.05rem; font-family: "Cormorant Garamond", Georgia, serif; }
+.resource-item .meta { font-size: 0.78rem; color: var(--ink-soft); }
+
+/* ---------- Gallery (contest) ---------- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+.gallery .entry {
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.gallery .entry img { width: 100%; height: 160px; object-fit: cover; display: block; background: var(--parchment-dark); }
+.gallery .entry .info { padding: 12px 14px; }
+.gallery .entry .info h4 { margin: 0 0 2px; font-size: 0.98rem; font-family: "Cormorant Garamond", Georgia, serif; }
+.gallery .entry .info p { margin: 0; font-size: 0.76rem; color: var(--ink-soft); }
+
+.status-banner {
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+  display: none;
+}
+.status-banner.show { display: block; }
+.status-banner.ok { background: rgba(76,90,77,0.14); border: 1px solid var(--olive); color: var(--olive); }
+.status-banner.err { background: rgba(109,41,50,0.10); border: 1px solid var(--burgundy); color: var(--burgundy); }
+
+/* ---------- Video embed (resources page) ---------- */
+
+.video-embed {
+  max-width: 860px;
+  margin: 0 auto 34px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-lift);
+  border: 1px solid var(--line);
+}
+
+/* ---------- Side nav (resources page) ---------- */
+
+.side-nav {
+  position: fixed;
+  top: 170px;
+  left: 24px;
+  width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  z-index: 20;
+}
+.side-nav .side-link {
+  font-size: 0.76rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink-soft);
+  padding: 8px 0 8px 14px;
+  border-left: 2px solid var(--line);
+  line-height: 1.3;
+}
+.side-nav .side-link:hover {
+  color: var(--ink);
+  text-decoration: none;
+  border-left-color: var(--gold-dim);
+}
+.side-nav .side-link.active {
+  color: var(--charcoal);
+  border-left-color: var(--gold);
+}
+/* On resources page, sections that share the sidebar reserve room for it
+   directly in their own padding, so the sidebar reliably fits on laptop
+   screens instead of only very wide monitors. */
+.has-sidebar .wrap {
+  max-width: calc(var(--max-width) + 190px);
+  padding-left: 190px;
+}
+
+@media (max-width: 1000px) {
+  .side-nav { display: none; }
+  .has-sidebar .wrap {
+    max-width: var(--max-width);
+    padding-left: 28px;
+  }
+}
+
+.mode-flag {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--terracotta);
+  border: 1px solid var(--terracotta);
+  border-radius: 999px;
+  padding: 2px 10px;
+  display: inline-block;
+  margin-bottom: 14px;
+}
+
+</style>
 </head>
 <body>
 
@@ -31,7 +655,8 @@
     </div>
     <nav class="main-nav">
       <a href="index.html">Purpose</a>
-      <a href="resources.html" class="active">Resources</a>
+      <a href="skills.html">Skill Profiles</a>
+      <a href="resources.html" class="active">Research &amp; Resources</a>
       <a href="discuss.html">Discussion</a>
       <a href="contest.html">Visual Identity Contest</a>
     </nav>
@@ -40,20 +665,19 @@
 
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow">Resources</div>
+    <div class="eyebrow">Research &amp; Resources</div>
     <h1>The research behind the insights</h1>
     <p class="lede">Everything you need to speak confidently: the research
-      grounding this project, a growing shared literature review, and the accreditation
-      standards that frame general education at SCAD.</p>
+      grounding this project in three phases, a growing shared literature review, and the
+      accreditation standards that frame general education at SCAD.</p>
   </div>
 </section>
 
 <nav class="side-nav" id="sideNav">
-  <a href="#process" class="side-link">Process &amp; Timeline</a>
-  <a href="#insights" class="side-link">Research Insights</a>
-  <a href="#decks" class="side-link">Survey Data &amp; Decks</a>
-  <a href="#activity" class="side-link">Faculty Activity</a>
-  <a href="#student-activity" class="side-link">Student Activity</a>
+  <a href="#process" class="side-link">Where We Are</a>
+  <a href="#phase1" class="side-link">Phase 1 &middot; Listening First</a>
+  <a href="#phase2" class="side-link">Phase 2 &middot; Defining the Skills</a>
+  <a href="#phase3" class="side-link">Phase 3 &middot; Choosing the Structure</a>
   <a href="#standards" class="side-link">SACSCOC Standards</a>
   <a href="#literature" class="side-link">Literature Review</a>
 </nav>
@@ -105,6 +729,20 @@
       possible ways faculty may contribute as this moves forward. We're genuinely excited
       to engage with you throughout this process. Reach out anytime at
       <a href="mailto:curriculum@scad.edu">curriculum@scad.edu</a>.
+    </div>
+  </div>
+</section>
+
+<section id="phase1" class="has-sidebar">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Phase 1</div>
+      <h2>Listening first</h2>
+      <p>Four stakeholder surveys (academic leaders, faculty, alumni, and employers) asked
+        which transferable skills matter most for a 40 to 50 year career, how ready SCAD is
+        to teach them, and how people feel about AI. This phase is substantially complete,
+        and it's where the six (now seven) <a href="skills.html">skill profiles</a> come
+        from.</p>
     </div>
   </div>
 </section>
@@ -178,15 +816,58 @@
   </div>
 </section>
 
+<section id="phase2" class="has-sidebar">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Phase 2</div>
+      <h2>Same words, same meaning?</h2>
+      <p>Everyone named the same skills in Phase 1. Phase 2 asked the faculty who teach
+        them what those skills actually mean: how they define, recognize, teach, and
+        assess each one in their own classrooms.</p>
+    </div>
+    <div class="grid cols-2">
+      <div class="card">
+        <div class="badge">October 23, 2026</div>
+        <h3>Skills Affinity Focus Groups</h3>
+        <p>Ten sessions in one day, 100+ faculty plus the Curriculum Council, seven skills
+          each explored in depth: Critical Thinking, Curiosity, Communication,
+          Collaboration and Teamwork, Adaptability and Flexibility, Professionalism, and
+          Leadership. Each session followed the same discussion protocol: an opening
+          definition, recognizing the skill in students, teaching and developing it,
+          assessing it, then a closing definition to see how the conversation moved
+          people.</p>
+        <p><a href="skills.html">See the seven working definitions and draft learning outcomes &rarr;</a></p>
+      </div>
+      <div class="card">
+        <div class="badge">Downloads</div>
+        <h3>Facilitator protocols &amp; findings</h3>
+        <p>The discussion protocol used by every affinity group, one per skill, plus the
+          consolidated draft learning outcomes document and the full findings deck.</p>
+        <ul class="outcomes" style="margin-top:0;">
+          <li><a href="downloads/GenEdRenaissance-Protocol-CriticalThinking.docx" download>Critical Thinking protocol (.docx)</a></li>
+          <li><a href="downloads/GenEdRenaissance-Protocol-Curiosity.docx" download>Curiosity protocol (.docx)</a></li>
+          <li><a href="downloads/GenEdRenaissance-Protocol-AdaptabilityFlexibility.docx" download>Adaptability and Flexibility protocol (.docx)</a></li>
+          <li><a href="downloads/GenEdRenaissance-Protocol-CollaborationTeamwork.docx" download>Collaboration and Teamwork protocol (.docx)</a></li>
+          <li><a href="downloads/GenEdRenaissance-Protocol-Communication.docx" download>Communication protocol (.docx)</a></li>
+          <li><a href="downloads/GenEdRenaissance-Protocol-ProfessionalismLeadership.docx" download>Professionalism &amp; Leadership protocol (.docx)</a></li>
+        </ul>
+        <p style="margin-top:14px;"><a href="downloads/GenEdRenaissance-SkillsAffinityFocusGroups-DraftLearningOutcomes.docx" download>Download all draft learning outcomes (.docx) &rarr;</a></p>
+        <p><a href="downloads/GenEdRenaissance-SkillsAffinityFocusGroups-Findings.pptx" download>Download the focus group findings deck (.pptx) &rarr;</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="activity" class="alt has-sidebar">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">Faculty Activity</div>
+      <div class="eyebrow">Precursor: Faculty Activity</div>
       <h2>Run this with your own team</h2>
-      <p>Now that you've seen where the six transferable skills came from (the Research Insights above and the full decks you can download), here's a short activity
-        to run to become part of that same evidence
-        base. Send us what your group comes up with. We used posters and sticky notes when
-        we ran this at Curriculum Council, but use whatever your team already reaches for:
+      <p>Before the formal focus groups, we ran this short activity at Curriculum Council
+        to get the whole room defining the six transferable skills together, and you can
+        run it with your own team to become part of that same evidence base. Send us what
+        your group comes up with. We used posters and sticky notes when we ran this at
+        Curriculum Council, but use whatever your team already reaches for:
         a whiteboard, Miro, Figma, index cards, anything that lets a group capture words
         and move them around. The activity covers all six transferable skills: Critical Thinking,
         Adaptability &amp; Flexibility, Collaboration &amp; Teamwork, Verbal Communication,
@@ -301,6 +982,135 @@
   </div>
 </section>
 
+<section id="phase3" class="has-sidebar">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Phase 3</div>
+      <h2>Choosing the structure</h2>
+      <p>With the skills named and defined, Phase 3 asks which general education structure
+        fits SCAD, and what makes a course a general education course here. The Commission
+        on Colleges and Universities (formerly SACSCOC) is moving from a standard defined by
+        category to one defined by purpose, which opens up real choices about structure and
+        ownership.</p>
+    </div>
+    <div class="grid cols-2">
+      <div class="card">
+        <div class="badge">The Continuum</div>
+        <h3>Three models of general education</h3>
+        <p>A continuum running from <strong>distribution</strong> (the student makes the
+          connections across separate category requirements) to <strong>strands</strong> to
+          <strong>integrative</strong> models (the curriculum itself makes the connections).
+          SCAD currently sits at distribution. Curriculum Council did an activity choosing
+          their preferred point on this continuum; the skills affinity groups will do the
+          same activity.</p>
+      </div>
+      <div class="card">
+        <div class="badge">Who took part</div>
+        <h3>Curriculum Council, Fall 2026</h3>
+        <p>School deans, department chairs, and administrative leaders from around the
+          university worked through the continuum, then answered two questions: what
+          constitutes a general education course at SCAD, and should SCAD mandate a set
+          body of knowledge or let students explore more widely? The structure SCAD chooses
+          changes who sees general education as theirs; liberal arts has traditionally owned
+          it, and that may no longer be the right answer now that these skills run through
+          the majors too.</p>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div class="eyebrow">What Five Groups Found</div>
+      <h3 style="font-size:1.5rem; margin:0 0 8px;">Curriculum Council activity recap</h3>
+      <p>Five discussion groups worked through the same two questions. No group picked a
+        side outright &mdash; every group landed on some version of a hybrid below, and the
+        real disagreement is about the mix.</p>
+    </div>
+    <div class="grid cols-3">
+      <div class="card">
+        <div class="badge">Group 1 &middot; Content &amp; Structure</div>
+        <p>A hybrid merging distribution and integrative approaches; experimentation,
+          cultural and social awareness, quantitative reasoning, data literacy, civic
+          duty and ethics, how-and-why thinking.</p>
+      </div>
+      <div class="card">
+        <div class="badge">Group 2 &middot; Keeping the Liberal Arts Core</div>
+        <p>Liberal arts are vital; keep WRIT/MATH/COMM; writing is essential; named a
+          literacy crisis and LIBA faculty utilization; students should be assigned gen
+          ed courses.</p>
+      </div>
+      <div class="card">
+        <div class="badge">Group 3 &middot; Implementation Concerns</div>
+        <p>Faculty utilization, erosion of the liberal arts, protecting hard skills like
+          budgeting, preserving student choice, rebranding gen ed for student and parent
+          buy-in.</p>
+      </div>
+      <div class="card">
+        <div class="badge">Group 4 &middot; Sequencing &amp; Purpose</div>
+        <p>Guidance at first, flexibility later; "Good Friction"; deeper dives into the
+          major; organized around "The Why / The Importance / The Depth."</p>
+      </div>
+      <div class="card">
+        <div class="badge">Group 5 &middot; Relevance &amp; Integration</div>
+        <p>Real-world applications; a structure that inspires curiosity; integration
+          rather than silos; liked the integrated Minerva framework.</p>
+      </div>
+      <div class="card">
+        <div class="badge">Across all five</div>
+        <p>Reading, writing, and communication showed up in four of five groups' subject
+          lists, the single strongest point of agreement.</p>
+      </div>
+    </div>
+
+    <div class="grid cols-2" style="margin-top:22px;">
+      <div class="card">
+        <h3>Big-picture themes</h3>
+        <p>The clearest disagreement: two groups took opposite positions on required
+          courses vs. student choice (assign gen ed courses vs. preserve choice), with a
+          "guidance first, flexibility later" middle path proposed by a third. Two groups
+          raised the liberal arts eroding and faculty utilization; two raised "why"
+          thinking and integration as the right frame, rather than a checklist of
+          requirements. Participants also saw a chance to rebrand gen ed for students and
+          parents, and called for closer work with FYE and faculty advisers.</p>
+      </div>
+      <div class="card">
+        <h3>Subjects</h3>
+        <p>Reading, writing, and communication were named by four of five groups, the
+          strongest agreement on the board; research and quantitative skills each came up
+          in three. Alongside traditional subjects, groups also named dispositions:
+          curiosity, discernment, willingness to take risks, learning how to learn. One
+          idea floated in discussion: attach competencies to courses as attributes, so a
+          course outside the liberal arts (e.g. FILM 100) could satisfy a gen ed
+          requirement.</p>
+      </div>
+      <div class="card">
+        <h3>Models</h3>
+        <p>Every group proposed some hybrid, blend, or staged model. Savannah LIBA
+          preferred distribution; Atlanta LIBA said no to it; other groups leaned toward
+          strands and integration (one explicitly cited the integrated Minerva
+          framework). A developmental model &mdash; more structure in year one, more
+          flexibility after &mdash; came up from two different groups independently.</p>
+      </div>
+      <div class="card">
+        <h3>Open questions carried forward</h3>
+        <ul class="outcomes" style="margin-top:0;">
+          <li>What mix of distribution, strands, and integration can LIBA faculty (Savannah and Atlanta) and program faculty both support?</li>
+          <li>Could shared, standardized outcomes broaden faculty credentialing enough to address utilization concerns?</li>
+          <li>Are the focus skills meant to be standalone courses, or outcomes built into existing courses?</li>
+          <li>Where does structure give way to choice &mdash; after year one, or after year two?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="form-note">
+      <strong>Downloads:</strong>
+      <a href="downloads/GenEdRenaissance-CurriculumCouncil-Fall2026Activity.pptx" download>Fall 2026 Curriculum Council activity deck (.pptx)</a>
+      &nbsp;&middot;&nbsp;
+      <a href="downloads/GenEdRenaissance-CurriculumCouncil-ActivityHandouts.pdf" download>Activity handouts (.pdf)</a>
+      &nbsp;&middot;&nbsp;
+      <a href="downloads/GenEdRenaissance-CurriculumCouncil-ActivityRecap.pdf" download>Full activity recap: themes, subjects &amp; models (.pdf)</a>
+    </div>
+  </div>
+</section>
+
 <section class="alt has-sidebar" id="standards">
   <div class="wrap">
     <div class="section-head">
@@ -365,6 +1175,19 @@
 
           <label for="litLink">Link (optional)</label>
           <input type="url" id="litLink" placeholder="https://..." />
+
+          <label for="litSkill">Tag to a skill (optional)</label>
+          <select id="litSkill">
+            <option value="">General &mdash; not specific to one skill</option>
+            <option value="critical-thinking">Critical Thinking</option>
+            <option value="curiosity">Curiosity</option>
+            <option value="adaptability-flexibility">Adaptability and Flexibility</option>
+            <option value="professionalism">Professionalism</option>
+            <option value="leadership">Leadership</option>
+            <option value="collaboration-teamwork">Collaboration and Teamwork</option>
+            <option value="communication">Communication</option>
+          </select>
+          <p class="form-hint">Tagging a resource to a skill also makes it show up on that skill's own profile page.</p>
 
           <label for="litNote">Why it's relevant (optional)</label>
           <textarea id="litNote" placeholder="A sentence or two on why this is worth reading"></textarea>
